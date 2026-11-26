@@ -1,21 +1,15 @@
-FROM node:20-alpine3.20
-USER 10086
+FROM node:alpine3.22
+
 WORKDIR /tmp
 
-ENV UUID=706f626d-5c8a-464e-b8fe-243c4b622ff9
-ENV ARGO_DOMAIN=333.ken25.de5.net
+COPY index.js index.html package.json ./
 
-ENV ARGO_AUTH=eyJhIjoiMzRlOWU4N2IzYzViODkzNmU2NjNhZjc1NTYwMmNkODMiLCJ0IjoiZTgwOTVhMWYtMjY3NC00YjdlLWE5MGEtZTBjYTlkNmI0NTk0IiwicyI6Ik1UUmpabVkwWkdNdE5URTJOQzAwTmpabUxXSXdOVEV0Wm1Wa05XSmlNV1F6TWpsbSJ9
+EXPOSE 3000/tcp
 
-ENV ARGO_PORT=7860
+RUN apk update && apk upgrade &&\
+    apk add --no-cache openssl curl gcompat iproute2 coreutils &&\
+    apk add --no-cache bash &&\
+    chmod +x index.js &&\
+    npm install
 
-ENV CFIP=108.162.198.166
-
-ENV CFPORT=8443
-
-ENV SUB_PATH=lwy
-USER root
-RUN apk update && apk add --no-cache bash openssl curl && npm i jssbx
-
-CMD ["npx", "jssbx"]
-USER 10086
+CMD ["node", "index.js"]
